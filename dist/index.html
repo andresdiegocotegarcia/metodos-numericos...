@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numérika Lab | Laboratorio de métodos numéricos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">∑</span><span>Numérika <b>Lab</b></span></div><button id="settings" class="outline">Ajustes</button></header>
+<main>
+<section class="intro">
+<h1>Resuelve tu ejercicio</h1>
+<p>Sube un documento y obtén el resultado con los pasos del cálculo.</p>
+</section>
+<div class="workspace">
+<section class="panel input">
+<label id="drop" for="file"><span class="uploadicon" aria-hidden="true">⇧</span><span><strong>Seleccionar archivo</strong><small>También puedes arrastrar un PDF, DOCX, TXT o Markdown.</small></span></label>
+<input id="file" type="file" accept=".pdf,.docx,.txt,.md" class="sr">
+<p id="file-info" class="status" role="status"></p>
+<details id="manual">
+<summary>Escribir o editar el ejercicio</summary>
+<label for="exercise-type">Tipo de ejercicio</label>
+<select id="exercise-type">
+<option value="roots">Raíces y ecuaciones</option>
+<option value="integration">Integración numérica</option>
+<option value="differentiation">Diferenciación numérica</option>
+<option value="interpolation">Interpolación y sistemas lineales</option>
+<option value="ode">Ecuaciones diferenciales</option>
+<option value="general">Otro ejercicio o pregunta</option>
+</select>
+<label for="statement">Enunciado</label><textarea id="statement" rows="4" placeholder="Aplica bisección a f(x) = x^3 - x - 2 en [1, 2]."></textarea>
+<div class="row"><button id="ai-extract" class="outline">Interpretar enunciado</button></div>
+<form id="solver"><label for="method">Método</label><select id="method">
+<optgroup label="Raíces" data-type="roots"><option value="bisection">Bisección</option><option value="newton">Newton-Raphson</option><option value="secant">Secante</option></optgroup>
+<optgroup label="Integración" data-type="integration"><option value="trapezoid">Trapecio compuesto</option><option value="simpson">Simpson 1/3 compuesto</option><option value="simpson38">Simpson 3/8 compuesto</option><option value="romberg">Romberg</option><option value="gaussian">Cuadratura de Gauss-Legendre</option></optgroup>
+<optgroup label="Diferenciación numérica" data-type="differentiation">
+<option value="forward">Diferencia progresiva</option><option value="backward">Diferencia regresiva</option>
+<option value="derivative">Tres puntos, central</option><option value="forwardThree">Tres puntos, progresiva</option><option value="backwardThree">Tres puntos, regresiva</option>
+<option value="fivePoint">Cinco puntos, central</option><option value="forwardFive">Cinco puntos, progresiva</option><option value="backwardFive">Cinco puntos, regresiva</option>
+</optgroup><optgroup label="Interpolación y sistemas" data-type="interpolation"><option value="lagrange">Interpolación de Lagrange</option><option value="gauss">Eliminación de Gauss con pivoteo</option></optgroup>
+<optgroup label="Ecuaciones diferenciales" data-type="ode"><option value="euler">Euler explícito</option><option value="rk4">Runge-Kutta de orden 4</option></optgroup>
+</select><div id="parameters"></div><button class="primary" type="submit">Resolver ejercicio</button></form>
+</details>
+<p id="issue" class="issue" role="alert"></p>
+<div class="examples"><button data-example="bisection">Probar ejemplo</button><button id="reset" class="quiet" hidden>Nuevo ejercicio</button></div></section>
+<section class="panel output"><div class="sectionhead"><h2>Resultados</h2><button id="export" class="quiet" disabled>Descargar informe</button></div>
+<div id="document-results" hidden></div>
+<div id="result" aria-live="polite"></div></section>
+<details class="panel tutor"><summary>Ayuda con el ejercicio</summary>
+<div id="messages" role="log" aria-live="polite"><p>Pregúntame por el método, el error o el significado de la gráfica.</p></div>
+<div class="suggest"><button data-prompt="¿Por qué funciona este método?">Explica el método</button><button data-prompt="¿Qué significa el error?">Interpreta el error</button></div>
+<form id="chat"><label class="sr" for="question">Pregunta al asistente</label><input id="question" placeholder="Escribe tu pregunta…" required maxlength="2000"><button class="outline" type="submit">Enviar</button></form></details>
+</div>
+</main>
+<dialog id="config"><form id="config-form"><div class="sectionhead"><h2>Ajustes del asistente</h2><button id="close" class="quiet" type="button">Cerrar</button></div><p>Conecta un servicio compatible con Chat Completions para interpretar enunciados y conversar sobre los cálculos. Al usar IA, se envía el contexto del ejercicio al servicio elegido. La clave se conserva solo en esta pestaña hasta recargar.</p><label for="endpoint">URL de Chat Completions</label><input id="endpoint" type="url" value="https://api.openai.com/v1/chat/completions" required><label for="model">Modelo</label><input id="model" placeholder="Modelo habilitado en tu cuenta" required><label for="key">Clave API (si el servicio la requiere)</label><input id="key" type="password" autocomplete="off"><button class="primary" type="submit">Guardar</button><button id="disable" class="quiet" type="button">Restablecer asistente</button></form></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>
